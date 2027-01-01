@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Account · Zentrix AI</title><link rel="icon" href="zentrix.svg?v=2"><link rel="stylesheet" href="assets/site.css?v=orbit9">
+<link rel="stylesheet" href="account.css?v=2"></head><body>
+<nav><a class="zbrand" href="/" aria-label="Zentrix AI home"><img width="34" height="34" alt="" src="zentrix.svg?v=2"><b>Zentrix <span>AI</span></b></a><a href="/" class="back">← Back to home</a></nav>
+<main><section aria-labelledby="title">
+<h1 id="title">Your workspace</h1>
+<form id="auth" hidden>
+<p id="intro"></p>
+<label for="username">Username</label>
+<input id="username" required autocomplete="username" autocapitalize="none" spellcheck="false" pattern="[a-zA-Z0-9_.\-]{3,40}" maxlength="40" placeholder="Enter your username">
+<small id="rules" hidden>3–40 letters, numbers, dots, underscores or hyphens</small>
+<label for="password">Password</label>
+<div class="password"><input id="password" required type="password" autocomplete="current-password" minlength="12" maxlength="128" placeholder="Enter your password">
+<button id="reveal" type="button" aria-label="Show password"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3L21 21"/></svg></button></div>
+<small id="length" hidden>Use at least 12 characters</small>
+<label id="importLabel" hidden><input type="checkbox" id="legacy"> Import this browser’s previous workspace</label>
+<button class="cta" id="enter">Sign in</button><div class="switch"><span id="question"></span> <button type="button" id="toggle"></button></div>
+</form>
+<div id="profile" hidden><a class="cta" href="strategy.html#manual">Open workspace ↗</a>
+<p id="identity"></p><hr><h3>1. Choose your MCP client</h3>
+<p><select id="client" aria-label="MCP client" style="background:#152820;padding:10px;color:white;width:100%"></select></p>
+<p id="setup"></p><pre id="snippet" style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;color:#85efc6"></pre><button id="copySetup" type="button">Copy setup command</button>
+<p>2. Complete the setup above and open a new session in the client.</p><p>3. Ask your client to call <b>connect_zentrix</b>. Enter the code it shows within five minutes. Only approve a code from your own desktop.</p>
+<p>Pairing lets the client read your research, save strategies and run historical tests for 30 days. Signing out leaves paired clients connected.</p>
+<form id="pair"><label>4. Pairing code<input id="code" autocomplete="off" pattern="[0-9a-fA-F]{10}" maxlength="10" required></label><button class="cta">Connect client</button></form>
+<div id="devices"></div><hr><button id="logout">Sign out</button></div>
+<output role="status" id="notice"></output></section></main><script src="account.js?v=client3"></script><script src="clients.js"></script></body></html>

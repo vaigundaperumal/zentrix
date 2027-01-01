@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="zentrix.svg"><script>window.workspaceId=document.querySelector('meta[name=workspace]')?.content;if(!window.workspaceId)location.replace('/account.html');window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})</script><script src="theme.js?v=combo3"></script><title>Zentrix AI · Strategy builder</title>
+<link rel="stylesheet" href="desk.css?v=combo3"><link rel="stylesheet" href="assistant.css?v=combo3"><link rel="stylesheet" href="workspace.css?v=session1"><link rel="stylesheet" href="assets/workspace.css?v=session1"></head><body data-view="Manual">
+<header><div><div id="workspaceNav"></div><button id="mobileNav" aria-label="Menu">&#9776;</button><b id="locationTitle">Backtesting</b><a href="#results" id="resultsLink" hidden>Results</a> <span class="right">NIFTY / 0 DTE</span><button id="theme" aria-label="Switch appearance"></button></div></header>
+<dialog id="saveVersion"><form method="dialog"><h2>Save strategy</h2><label>Version name<input id="versionName" required maxlength="80"></label><div class="row"><button value="cancel" formnovalidate>Cancel</button><button value="save" class="primary">Save strategy</button></div></form></dialog><main><div id="market"></div><div id="manual"><div class="head"><div><h1>Strategy builder</h1><p>Intraday options &nbsp; · &nbsp; 1-minute candles &nbsp; · &nbsp; 65 units per lot</p></div>
+<div class="row"><button id="save">Save strategy</button><button id="run" class="primary" disabled>▶ &nbsp; Run backtest</button></div></div>
+
+<div id="form"></div></div><div id="lab"></div>
+<div id="message" role="status"></div>
+<div id="results"></div>
+<section id="jsonsection"><div class="row"><h2>Strategy JSON</h2><button class="right" id="download">Export JSON</button></div><details><summary>Preview configuration</summary><pre id="json"></pre></details></section>
+</main><script src="trades.js?v=combo3"></script><script src="ledger.js?v=combo3"></script><script src="report.js?v=stack1"></script><script src="builder.js?v=session1"></script><script src="strategy_adapter.js?v=combo3"></script><script src="optimizer.js?v=account2"></script><script src="assistant.js?v=session1"></script><script src="assets/workspace.js?v=quotes2"></script></body></html>
+
+
+

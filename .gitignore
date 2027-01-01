@@ -1,0 +1,57 @@
+﻿# Python environments
+.venv/
+venv/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Generated market data
+*.parquet
+*.duckdb
+*.db
+
+# Logs
+logs/
+*.log
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Frontend
+node_modules/
+.next/
+dist/
+
+# IDE
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+storage/raw/
+storage/replay_cache/
+
+# Local working data and exports
+storage/
+nifty_data_release/
+Zentrix-Training/
+*.zip
+!data/NIFTY_Historical_Data_2024_2026.zip
+*.xlsx
+*.inspect.ndjson
+jarvis-check.json
+*.pem
+*.key
+*.duckdb.wal
+*.sqlite*
+.cursor/
+.gemini/

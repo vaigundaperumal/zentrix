@@ -1,0 +1,70 @@
+#lab{margin-bottom:18px;border:1px solid var(--border);background:var(--surface);border-radius:10px;padding:0 20px}
+#lab summary{display:flex;align-items:center;gap:10px;font-size:15px;padding:16px 0;color:var(--ink);cursor:pointer}
+#lab summary:before{content:'+';color:var(--accent);font-size:18px}
+#lab[open] summary:before{content:'−'}
+#lab small{color:var(--muted);font-size:12px;font-weight:400}
+#lab nav,#lab .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+#lab nav{border-bottom:1px solid var(--line);gap:20px}
+#lab nav button{background:none;border:none;border-radius:0;padding:8px 0;color:var(--muted)}
+#lab nav button.active{border-bottom:2px solid var(--accent);color:var(--ink)}
+#lab textarea{background:var(--input);color:var(--ink);border:1px solid var(--line);border-radius:6px;resize:vertical;width:100%;font:inherit;line-height:1.6;padding:12px;margin:8px 0 12px}
+#lab .actions input,#lab .actions select{width:auto;max-width:100%}
+#lab [hidden]{display:none!important}
+#lab output{display:block;white-space:pre-wrap;color:var(--accent);margin:10px 0 16px}
+#labview{overflow:auto;max-height:440px}
+#labview pre{white-space:pre-wrap;word-break:break-word}
+#labview button{margin:4px 8px 4px 0}
+#labview td,#labview th{text-align:left;padding:10px;white-space:nowrap}
+#labview table{width:100%}
+#lab .labline{padding:10px 0;border-top:1px solid var(--border)}
+@media(max-width:640px){#lab summary{flex-wrap:wrap}#lab nav{gap:10px}}
+
+#lab .opt-title{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0 8px}
+#lab .opt-title span{color:var(--up);font-weight:600}
+#lab .opt-title span.negative{color:var(--down)}
+.opt-row{display:grid;grid-template-columns:minmax(130px,1.1fr) minmax(200px,1.7fr) repeat(3,minmax(92px,1fr)) 72px 36px;gap:12px;align-items:end;padding:12px 0;border-bottom:1px solid var(--line)}
+.opt-row label{display:grid;gap:6px;min-width:0;font-size:12px;color:var(--muted)}
+.opt-row select,.opt-row input{width:100%;min-width:0;height:39px}
+#lab .opt-row small{line-height:39px;text-align:center}
+#lab .opt-row button{font-size:18px;padding:0;height:39px}
+.opt-rows{margin-bottom:16px}
+#labview th button{padding:0;background:none;border:0;color:var(--muted);font-weight:600}
+#labview th[aria-sort=ascending] button,#labview th[aria-sort=descending] button{color:var(--accent)}
+#labview thead th{position:sticky;top:0;background:var(--sub);z-index:1}
+#labview td{font-variant-numeric:tabular-nums}
+#labview tr:hover td{background:var(--sub)}
+#labview td:last-child{position:sticky;right:0;background:var(--surface)}
+#labview th:last-child{right:0;z-index:2}
+@media(max-width:980px){
+ .opt-row{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .opt-row label{grid-column:span 2}
+ .opt-row label:first-child,.opt-row label:nth-child(2){grid-column:span 3}
+ .opt-row small{grid-column:span 4;text-align:left!important}
+ .opt-row button{grid-column:span 2}
+}
+@media(max-width:550px){
+ #lab{padding:0 12px}
+ .opt-row{gap:6px}
+ .opt-row label:nth-child(2),.opt-row label:first-child{grid-column:span 6}
+ .opt-row input{padding:4px}
+ #labview td:last-child,#labview th:last-child{position:static}
+}
+#lab .opt-defaults{display:flex;align-items:center;gap:8px;margin:0 0 12px;color:var(--muted);font-size:13px}
+#lab .opt-defaults input{width:16px;height:16px;accent-color:var(--accent)}
+
+#lab .opt-row{grid-template-columns:minmax(130px,1fr) minmax(180px,1.6fr) minmax(180px,2.2fr) 74px 36px}
+#labview:has(.comboScroll){max-height:none;overflow:visible;min-width:0}
+.comboFilters{display:flex;align-items:end;gap:10px;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--line)}
+.comboFilters label{font-size:12px;display:grid;gap:6px;flex:1;min-width:105px;color:var(--muted)}
+.comboFilters input,.comboFilters select{min-width:0;height:36px;width:100%}
+.comboFilters select{width:auto}
+.comboScroll{max-height:440px;overflow:auto;max-width:100%;margin:10px 0 18px}
+.comboSummary{font-size:13px;line-height:1.55;padding:12px 16px;background:var(--sub);border-radius:6px}
+.comboSummary p{margin:5px 0;color:var(--ink)}
+@media(max-width:830px){
+ #lab .opt-row{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #lab .opt-row label:first-child,#lab .opt-row label:nth-child(2){grid-column:span 2}
+ #lab .opt-row label:nth-child(3){grid-column:span 4}
+ #lab .opt-row small{grid-column:span 3}
+ #lab .opt-row button{grid-column:span 1}
+}

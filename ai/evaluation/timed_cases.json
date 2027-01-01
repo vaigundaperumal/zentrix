@@ -1,0 +1,1398 @@
+[
+  {
+    "prompt": "Backtest a Nifty 0 DTE short straddle. Sell 1 lot each of ATM CE and ATM PE at 9:20 AM with a 25% stop-loss on each leg. Exit at 3:15 PM.",
+    "expected": {
+      "start": "2024-01-04",
+      "end": "2025-12-30",
+      "portfolio": {
+        "version": "1.0",
+        "underlying": "NIFTY",
+        "dte": 0,
+        "stop_inr": null,
+        "strategies": [
+          {
+            "id": "S1",
+            "entry": "09:20",
+            "exit": "15:15",
+            "no_reentry_after": null,
+            "stop_monitoring_after": null,
+            "square_off": "partial",
+            "breakeven": "off",
+            "legs": [
+              {
+                "id": "L1",
+                "side": "sell",
+                "option": "CE",
+                "lots": 1,
+                "expiry": "weekly",
+                "strike": {
+                  "method": "strike_offset",
+                  "steps": 0,
+                  "reference": "spot"
+                },
+                "momentum": null,
+                "breakout": null,
+                "stop": {
+                  "unit": "premium_pct",
+                  "value": 25.0
+                },
+                "target": null,
+                "trail": null,
+                "on_stop": null,
+                "on_target": null
+              },
+              {
+                "id": "L2",
+                "side": "sell",
+                "option": "PE",
+                "lots": 1,
+                "expiry": "weekly",
+                "strike": {
+                  "method": "strike_offset",
+                  "steps": 0,
+                  "reference": "spot"
+                },
+                "momentum": null,
+                "breakout": null,
+                "stop": {
+                  "unit": "premium_pct",
+                  "value": 25.0
+                },
+                "target": null,
+                "trail": null,
+                "on_stop": null,
+                "on_target": null
+              }
+            ],
+            "lazy": [],
+            "basket": {
+              "stop": null,
+              "target": null,
+              "momentum": null,
+              "on_stop": null,
+              "on_target": null,
+              "profit_lock": null,
+              "trail": null
+            }
+          }
+        ],
+        "items": [
+          {
+            "strategy_id": "S1",
+            "enabled": true,
+            "multiplier": 1,
+            "weekdays": null
+          }
+        ]
+      },
+      "settings": {
+        "capital": 100000.0,
+        "brokerage": 0.0,
+        "slippage_pct": 0.0,
+        "paths": 1000
+      }
+    },
+    "sessions": 103,
+    "trades": 206
+  },
+  {
+    "prompt": "On Nifty expiry days, sell 1 lot each of OTM+2 CE and OTM+2 PE at 9:30 AM. Keep a 30% stop-loss and 50% profit target on each leg. Exit at 3:20 PM.",
+    "expected": {
+      "start": "2024-01-04",
+      "end": "2025-12-30",
+      "portfolio": {
+        "version": "1.0",
+        "underlying": "NIFTY",
+        "dte": 0,
+        "stop_inr": null,
+        "strategies": [
+          {
+            "id": "S1",
+            "entry": "09:30",
+            "exit": "15:20",
+            "no_reentry_after": null,
+            "stop_monitoring_after": null,
+            "square_off": "partial",
+            "breakeven": "off",
+            "legs": [
+              {
+                "id": "L1",
+                "side": "sell",
+                "option": "CE",
+                "lots": 1,
+                "expiry": "weekly",
+                "strike": {
+                  "method": "strike_offset",
+                  "steps": 2,
+                  "reference": "spot"
+                },
+                "momentum": null,
+                "breakout": null,
+                "stop": {
+                  "unit": "premium_pct",
+                  "value": 30.0
+                },
+                "target": {
+                  "unit": "premium_pct",
+                  "value": 50.0
+                },
+                "trail": null,
+                "on_stop": null,
+                "on_target": null
+              },
+              {
+                "id": "L2",
+                "side": "sell",
+                "option": "PE",
+                "lots": 1,
+                "expiry": "weekly",
+                "strike": {
+                  "method": "strike_offset",
+                  "steps": 2,
+                  "reference": "spot"
+                },
+                "momentum": null,
+                "breakout": null,
+                "stop": {
+                  "unit": "premium_pct",
+                  "value": 30.0
+                },
+                "target": {
+                  "unit": "premium_pct",
+                  "value": 50.0
+                },
+                "trail": null,
+                "on_stop": null,
+                "on_target": null
+              }
+            ],
+            "lazy": [],
+            "basket": {
+              "stop": null,
+              "target": null,
+              "momentum": null,
+              "on_stop": null,
+              "on_target": null,
+              "profit_lock": null,
+              "trail": null
+            }
+          }
+        ],
+        "items": [
+          {
+            "strategy_id": "S1",
+            "enabled": true,
+            "multiplier": 1,
+            "weekdays": null
+          }
+        ]
+      },
+      "settings": {
+        "capital": 100000.0,
+        "brokerage": 0.0,
+        "slippage_pct": 0.0,
+        "paths": 1000
+      }
+    },
+    "sessions": 104,
+    "trades": 208
+  },
+  {
+    "prompt": "On Nifty expiry days, sell 1 lot each of CE and PE having premiums closest to Rs. 100 at 9:25 AM. Apply a 40% stop-loss to each leg and exit at 3:15 PM.",
+    "expected": {
+      "start": "2024-01-04",
+      "end": "2025-12-30",
+      "portfolio": {
+        "version": "1.0",
+        "underlying": "NIFTY",
+        "dte": 0,
+        "stop_inr": null,
+        "strategies": [
+          {
+            "id": "S1",
+            "entry": "09:25",
+            "exit": "15:15",
+            "no_reentry_after": null,
+            "stop_monitoring_after": null,
+            "square_off": "partial",
+            "breakeven": "off",
+            "legs": [
+              {
+                "id": "L1",
+                "side": "sell",
+                "option": "CE",
+                "lots": 1,
+                "expiry": "weekly",
+                "strike": {
+                  "method": "closest",
+                  "value": 100.0
+                },
+                "momentum": null,
+                "breakout": null,
+                "stop": {
+                  "unit": "premium_pct",
+                  "value": 40.0
+                },
+                "target": null,
+                "trail": null,
+                "on_stop": null,
+                "on_target": null
+              },
+              {
+                "id": "L2",
+                "side": "sell",
+                "option": "PE",
+                "lots": 1,
+                "expiry": "weekly",
+                "strike": {
+                  "method": "closest",
+                  "value": 100.0
+                },
+                "momentum": null,
+                "breakout": null,
+                "stop": {
+                  "unit": "premium_pct",
+                  "value": 40.0
+                },
+                "target": null,
+                "trail": null,
+                "on_stop": null,
+                "on_target": null
+              }
+            ],
+            "lazy": [],
+            "basket": {
+              "stop": null,
+              "target": null,
+              "momentum": null,
+              "on_stop": null,
+              "on_target": null,
+              "profit_lock": null,
+              "trail": null
+            }
+          }
+        ],
+        "items": [
+          {
+            "strategy_id": "S1",
+            "enabled": true,
+            "multiplier": 1,
+            "weekdays": null
+          }
+        ]
+      },
+      "settings": {
+        "capital": 100000.0,
+        "brokerage": 0.0,
+        "slippage_pct": 0.0,
+        "paths": 1000
+      }
+    },
+    "sessions": 103,
+    "trades": 206
+  },
+  {
+    "prompt": "Sell 2 lots each of Nifty 0 DTE ATM CE and ATM PE at 9:20 AM. No individual leg stop-loss. Exit both legs when combined MTM loss reaches Rs. 3,000 or profit reaches Rs. 5,000. Otherwise exit at 3:25 PM.",
+    "expected": {
+      "start": "2024-01-04",
+      "end": "2025-12-30",
+      "portfolio": {
+        "version": "1.0",
+        "underlying": "NIFTY",
+        "dte": 0,
+        "stop_inr": null,
+        "strategies": [
+          {
+            "id": "S1",
+            "entry": "09:20",
+            "exit": "15:25",
+            "no_reentry_after": null,
+            "stop_monitoring_after": null,
+            "square_off": "partial",
+            "breakeven": "off",
+            "legs": [
+              {
+                "id": "L1",
+                "side": "sell",
+                "option": "CE",
+                "lots": 2,
+                "expiry": "weekly",
+                "strike": {
+                  "method": "strike_offset",
+                  "steps": 0,
+                  "reference": "spot"
+                },
+                "momentum": null,
+                "breakout": null,
+                "stop": null,
+                "target": null,
+                "trail": null,
+                "on_stop": null,
+                "on_target": null
+              },
+              {
+                "id": "L2",
+                "side": "sell",
+                "option": "PE",
+                "lots": 2,
+                "expiry": "weekly",
+                "strike": {
+                  "method": "strike_offset",
+                  "steps": 0,
+                  "reference": "spot"
+                },
+                "momentum": null,
+                "breakout": null,
+                "stop": null,
+                "target": null,
+                "trail": null,
+                "on_stop": null,
+                "on_target": null
+              }
+            ],
+            "lazy": [],
+            "basket": {
+              "stop": {
+                "unit": "inr",
+                "value": 3000.0
+              },
+              "target": {
+                "unit": "inr",
+                "value": 5000.0
+              },
+              "momentum": null,
+              "on_stop": null,
+              "on_target": null,
+              "profit_lock": null,
+              "trail": null
+            }
+          }
+        ],
+        "items": [
+          {
+            "strategy_id": "S1",
+            "enabled": true,
+            "multiplier": 1,
+            "weekdays": null
+          }
+        ]
+      },
+      "settings": {
+        "capital": 100000.0,
+        "brokerage": 0.0,
+        "slippage_pct": 0.0,
+        "paths": 1000
+      }
+    },
+    "sessions": 104,
+    "trades": 208
+  },
+  {
+    "prompt": "Sell 1 lot each of Nifty 0 DTE ATM CE and PE at 9:20 AM with a 25% stop-loss per leg. If a leg hits its stop-loss, re-enter the same strike when its premium returns to or below the original entry premium. Allow a maximum of 2 re-entries per leg before 1:30 PM. Exit at 3:20 PM.",
+    "expected": {
+      "start": "2024-01-04",
+      "end": "2025-12-30",
+      "portfolio": {
+        "version": "1.0",
+        "underlying": "NIFTY",
+        "dte": 0,
+        "stop_inr": null,
+        "strategies": [
+          {
+            "id": "S1",
+            "entry": "09:20",
+            "exit": "15:20",
+            "no_reentry_after": "13:29",
+            "stop_monitoring_after": null,
+            "square_off": "partial",
+            "breakeven": "off",
+            "legs": [
+              {
+                "id": "L1",
+                "side": "sell",
+                "option": "CE",
+                "lots": 1,
+                "expiry": "weekly",
+                "strike": {
+                  "method": "strike_offset",
+                  "steps": 0,
+                  "reference": "spot"
+                },
+                "momentum": null,
+                "breakout": null,
+                "stop": {
+                  "unit": "premium_pct",
+                  "value": 25.0
+                },
+                "target": null,
+                "trail": null,
+                "on_stop": {
+                  "mode": "at_cost",
+                  "reverse": false,
+                  "count": 2,
+                  "wait_minutes": 0
+                },
+                "on_target": null
+              },
+              {
+                "id": "L2",
+                "side": "sell",
+                "option": "PE",
+                "lots": 1,
+                "expiry": "weekly",
+                "strike": {
+                  "method": "strike_offset",
+                  "steps": 0,
+                  "reference": "spot"
+                },
+                "momentum": null,
+                "breakout": null,
+                "stop": {
+                  "unit": "premium_pct",
+                  "value": 25.0
+                },
+                "target": null,
+                "trail": null,
+                "on_stop": {
+                  "mode": "at_cost",
+                  "reverse": false,
+                  "count": 2,
+                  "wait_minutes": 0
+                },
+                "on_target": null
+              }
+            ],
+            "lazy": [],
+            "basket": {
+              "stop": null,
+              "target": null,
+              "momentum": null,
+              "on_stop": null,
+              "on_target": null,
+              "profit_lock": null,
+              "trail": null
+            }
+          }
+        ],
+        "items": [
+          {
+            "strategy_id": "S1",
+            "enabled": true,
+            "multiplier": 1,
+            "weekdays": null
+          }
+        ]
+      },
+      "settings": {
+        "capital": 100000.0,
+        "brokerage": 0.0,
+        "slippage_pct": 0.0,
+        "paths": 1000
+      }
+    },
+    "sessions": 102,
+    "trades": 332
+  },
+  {
+    "prompt": "Sell 1 lot each of Nifty 0 DTE ATM CE and PE at 9:30 AM. Set an initial stop-loss of 30% per leg. For every 10-point favourable premium movement from the entry price, trail the stop-loss by 5 points. Never loosen the stop-loss. Exit at 3:15 PM.",
+    "expected": {
+      "start": "2024-01-04",
+      "end": "2025-12-30",
+      "portfolio": {
+        "version": "1.0",
+        "underlying": "NIFTY",
+        "dte": 0,
+        "stop_inr": null,
+        "strategies": [
+          {
+            "id": "S1",
+            "entry": "09:30",
+            "exit": "15:15",
+            "no_reentry_after": null,
+            "stop_monitoring_after": null,
+            "square_off": "partial",
+            "breakeven": "off",
+            "legs": [
+              {
+                "id": "L1",
+                "side": "sell",
+                "option": "CE",
+                "lots": 1,
+                "expiry": "weekly",
+                "strike": {
+                  "method": "strike_offset",
+                  "steps": 0,
+                  "reference": "spot"
+                },
+                "momentum": null,
+                "breakout": null,
+                "stop": {
+                  "unit": "premium_pct",
+                  "value": 30.0
+                },
+                "target": null,
+                "trail": {
+                  "unit": "premium_points",
+                  "every": 10.0,
+                  "move_stop": 5.0
+                },
+                "on_stop": null,
+                "on_target": null
+              },
+              {
+                "id": "L2",
+                "side": "sell",
+                "option": "PE",
+                "lots": 1,
+                "expiry": "weekly",
+                "strike": {
+                  "method": "strike_offset",
+                  "steps": 0,
+                  "reference": "spot"
+                },
+                "momentum": null,
+                "breakout": null,
+                "stop": {
+                  "unit": "premium_pct",
+                  "value": 30.0
+                },
+                "target": null,
+                "trail": {
+                  "unit": "premium_points",
+                  "every": 10.0,
+                  "move_stop": 5.0
+                },
+                "on_stop": null,
+                "on_target": null
+              }
+            ],
+            "lazy": [],
+            "basket": {
+              "stop": null,
+              "target": null,
+              "momentum": null,
+              "on_stop": null,
+              "on_target": null,
+              "profit_lock": null,
+              "trail": null
+            }
+          }
+        ],
+        "items": [
+          {
+            "strategy_id": "S1",
+            "enabled": true,
+            "multiplier": 1,
+            "weekdays": null
+          }
+        ]
+      },
+      "settings": {
+        "capital": 100000.0,
+        "brokerage": 0.0,
+        "slippage_pct": 0.0,
+        "paths": 1000
+      }
+    },
+    "sessions": 103,
+    "trades": 206
+  },
+  {
+    "prompt": "On Nifty expiry days at 9:25 AM, sell 1 lot each of OTM+2 CE and PE and buy 1 lot each of OTM+5 CE and PE as hedges. Apply an overall stop-loss of Rs. 2,500 and profit target of Rs. 4,000. Exit all four legs at 3:20 PM if neither limit is reached.",
+    "expected": {
+      "start": "2024-01-04",
+      "end": "2025-12-30",
+      "portfolio": {
+        "version": "1.0",
+        "underlying": "NIFTY",
+        "dte": 0,
+        "stop_inr": null,
+        "strategies": [
+          {
+            "id": "S1",
+            "entry": "09:25",
+            "exit": "15:20",
+            "no_reentry_after": null,
+            "stop_monitoring_after": null,
+            "square_off": "partial",
+            "breakeven": "off",
+            "legs": [
+              {
+                "id": "L1",
+                "side": "sell",
+                "option": "CE",
+                "lots": 1,
+                "expiry": "weekly",
+                "strike": {
+                  "method": "strike_offset",
+                  "steps": 2,
+                  "reference": "spot"
+                },
+                "momentum": null,
+                "breakout": null,
+                "stop": null,
+                "target": null,
+                "trail": null,
+                "on_stop": null,
+                "on_target": null
+              },
+              {
+                "id": "L2",
+                "side": "sell",
+                "option": "PE",
+                "lots": 1,
+                "expiry": "weekly",
+                "strike": {
+                  "method": "strike_offset",
+                  "steps": 2,
+                  "reference": "spot"
+                },
+                "momentum": null,
+                "breakout": null,
+                "stop": null,
+                "target": null,
+                "trail": null,
+                "on_stop": null,
+                "on_target": null
+              },
+              {
+                "id": "L3",
+                "side": "buy",
+                "option": "CE",
+                "lots": 1,
+                "expiry": "weekly",
+                "strike": {
+                  "method": "strike_offset",
+                  "steps": 5,
+                  "reference": "spot"
+                },
+                "momentum": null,
+                "breakout": null,
+                "stop": null,
+                "target": null,
+                "trail": null,
+                "on_stop": null,
+                "on_target": null
+              },
+              {
+                "id": "L4",
+                "side": "buy",
+                "option": "PE",
+                "lots": 1,
+                "expiry": "weekly",
+                "strike": {
+                  "method": "strike_offset",
+                  "steps": 5,
+                  "reference": "spot"
+                },
+                "momentum": null,
+                "breakout": null,
+                "stop": null,
+                "target": null,
+                "trail": null,
+                "on_stop": null,
+                "on_target": null
+              }
+            ],
+            "lazy": [],
+            "basket": {
+              "stop": {
+                "unit": "inr",
+                "value": 2500.0
+              },
+              "target": {
+                "unit": "inr",
+                "value": 4000.0
+              },
+              "momentum": null,
+              "on_stop": null,
+              "on_target": null,
+              "profit_lock": null,
+              "trail": null
+            }
+          }
+        ],
+        "items": [
+          {
+            "strategy_id": "S1",
+            "enabled": true,
+            "multiplier": 1,
+            "weekdays": null
+          }
+        ]
+      },
+      "settings": {
+        "capital": 100000.0,
+        "brokerage": 0.0,
+        "slippage_pct": 0.0,
+        "paths": 1000
+      }
+    },
+    "sessions": 102,
+    "trades": 408
+  },
+  {
+    "prompt": "Create three independent Nifty 0 DTE ATM short straddles at 9:20 AM, 10:35 AM and 12:30 PM. Each set should sell 1 lot each of ATM CE and PE based on the ATM strike at its own entry time. Apply a 25% leg-wise stop-loss and Rs. 2,500 MTM stop-loss per set. Exit all positions at 3:25 PM.",
+    "expected": {
+      "start": "2024-01-04",
+      "end": "2025-12-30",
+      "portfolio": {
+        "version": "1.0",
+        "underlying": "NIFTY",
+        "dte": 0,
+        "stop_inr": null,
+        "strategies": [
+          {
+            "id": "S1",
+            "entry": "09:20",
+            "exit": "15:25",
+            "no_reentry_after": null,
+            "stop_monitoring_after": null,
+            "square_off": "partial",
+            "breakeven": "off",
+            "legs": [
+              {
+                "id": "L1",
+                "side": "sell",
+                "option": "CE",
+                "lots": 1,
+                "expiry": "weekly",
+                "strike": {
+                  "method": "strike_offset",
+                  "steps": 0,
+                  "reference": "spot"
+                },
+                "momentum": null,
+                "breakout": null,
+                "stop": {
+                  "unit": "premium_pct",
+                  "value": 25.0
+                },
+                "target": null,
+                "trail": null,
+                "on_stop": null,
+                "on_target": null
+              },
+              {
+                "id": "L2",
+                "side": "sell",
+                "option": "PE",
+                "lots": 1,
+                "expiry": "weekly",
+                "strike": {
+                  "method": "strike_offset",
+                  "steps": 0,
+                  "reference": "spot"
+                },
+                "momentum": null,
+                "breakout": null,
+                "stop": {
+                  "unit": "premium_pct",
+                  "value": 25.0
+                },
+                "target": null,
+                "trail": null,
+                "on_stop": null,
+                "on_target": null
+              }
+            ],
+            "lazy": [],
+            "basket": {
+              "stop": {
+                "unit": "inr",
+                "value": 2500.0
+              },
+              "target": null,
+              "momentum": null,
+              "on_stop": null,
+              "on_target": null,
+              "profit_lock": null,
+              "trail": null
+            }
+          },
+          {
+            "id": "S2",
+            "entry": "10:35",
+            "exit": "15:25",
+            "no_reentry_after": null,
+            "stop_monitoring_after": null,
+            "square_off": "partial",
+            "breakeven": "off",
+            "legs": [
+              {
+                "id": "L1",
+                "side": "sell",
+                "option": "CE",
+                "lots": 1,
+                "expiry": "weekly",
+                "strike": {
+                  "method": "strike_offset",
+                  "steps": 0,
+                  "reference": "spot"
+                },
+                "momentum": null,
+                "breakout": null,
+                "stop": {
+                  "unit": "premium_pct",
+                  "value": 25.0
+                },
+                "target": null,
+                "trail": null,
+                "on_stop": null,
+                "on_target": null
+              },
+              {
+                "id": "L2",
+                "side": "sell",
+                "option": "PE",
+                "lots": 1,
+                "expiry": "weekly",
+                "strike": {
+                  "method": "strike_offset",
+                  "steps": 0,
+                  "reference": "spot"
+                },
+                "momentum": null,
+                "breakout": null,
+                "stop": {
+                  "unit": "premium_pct",
+                  "value": 25.0
+                },
+                "target": null,
+                "trail": null,
+                "on_stop": null,
+                "on_target": null
+              }
+            ],
+            "lazy": [],
+            "basket": {
+              "stop": {
+                "unit": "inr",
+                "value": 2500.0
+              },
+              "target": null,
+              "momentum": null,
+              "on_stop": null,
+              "on_target": null,
+              "profit_lock": null,
+              "trail": null
+            }
+          },
+          {
+            "id": "S3",
+            "entry": "12:30",
+            "exit": "15:25",
+            "no_reentry_after": null,
+            "stop_monitoring_after": null,
+            "square_off": "partial",
+            "breakeven": "off",
+            "legs": [
+              {
+                "id": "L1",
+                "side": "sell",
+                "option": "CE",
+                "lots": 1,
+                "expiry": "weekly",
+                "strike": {
+                  "method": "strike_offset",
+                  "steps": 0,
+                  "reference": "spot"
+                },
+                "momentum": null,
+                "breakout": null,
+                "stop": {
+                  "unit": "premium_pct",
+                  "value": 25.0
+                },
+                "target": null,
+                "trail": null,
+                "on_stop": null,
+                "on_target": null
+              },
+              {
+                "id": "L2",
+                "side": "sell",
+                "option": "PE",
+                "lots": 1,
+                "expiry": "weekly",
+                "strike": {
+                  "method": "strike_offset",
+                  "steps": 0,
+                  "reference": "spot"
+                },
+                "momentum": null,
+                "breakout": null,
+                "stop": {
+                  "unit": "premium_pct",
+                  "value": 25.0
+                },
+                "target": null,
+                "trail": null,
+                "on_stop": null,
+                "on_target": null
+              }
+            ],
+            "lazy": [],
+            "basket": {
+              "stop": {
+                "unit": "inr",
+                "value": 2500.0
+              },
+              "target": null,
+              "momentum": null,
+              "on_stop": null,
+              "on_target": null,
+              "profit_lock": null,
+              "trail": null
+            }
+          }
+        ],
+        "items": [
+          {
+            "strategy_id": "S1",
+            "enabled": true,
+            "multiplier": 1,
+            "weekdays": null
+          },
+          {
+            "strategy_id": "S2",
+            "enabled": true,
+            "multiplier": 1,
+            "weekdays": null
+          },
+          {
+            "strategy_id": "S3",
+            "enabled": true,
+            "multiplier": 1,
+            "weekdays": null
+          }
+        ]
+      },
+      "settings": {
+        "capital": 100000.0,
+        "brokerage": 0.0,
+        "slippage_pct": 0.0,
+        "paths": 1000
+      }
+    },
+    "sessions": 99,
+    "trades": 594
+  },
+  {
+    "prompt": "Sell 1 lot each of Nifty 0 DTE ATM CE and PE at 9:20 AM with a 30% stop-loss per leg. When either leg hits its stop-loss, move the remaining leg's stop-loss to its original entry premium. If the remaining leg has already breached that level, exit it immediately. No re-entry. Exit at 3:20 PM.",
+    "expected": {
+      "start": "2024-01-04",
+      "end": "2025-12-30",
+      "portfolio": {
+        "version": "1.0",
+        "underlying": "NIFTY",
+        "dte": 0,
+        "stop_inr": null,
+        "strategies": [
+          {
+            "id": "S1",
+            "entry": "09:20",
+            "exit": "15:20",
+            "no_reentry_after": null,
+            "stop_monitoring_after": null,
+            "square_off": "partial",
+            "breakeven": "stop_legs",
+            "legs": [
+              {
+                "id": "L1",
+                "side": "sell",
+                "option": "CE",
+                "lots": 1,
+                "expiry": "weekly",
+                "strike": {
+                  "method": "strike_offset",
+                  "steps": 0,
+                  "reference": "spot"
+                },
+                "momentum": null,
+                "breakout": null,
+                "stop": {
+                  "unit": "premium_pct",
+                  "value": 30.0
+                },
+                "target": null,
+                "trail": null,
+                "on_stop": null,
+                "on_target": null
+              },
+              {
+                "id": "L2",
+                "side": "sell",
+                "option": "PE",
+                "lots": 1,
+                "expiry": "weekly",
+                "strike": {
+                  "method": "strike_offset",
+                  "steps": 0,
+                  "reference": "spot"
+                },
+                "momentum": null,
+                "breakout": null,
+                "stop": {
+                  "unit": "premium_pct",
+                  "value": 30.0
+                },
+                "target": null,
+                "trail": null,
+                "on_stop": null,
+                "on_target": null
+              }
+            ],
+            "lazy": [],
+            "basket": {
+              "stop": null,
+              "target": null,
+              "momentum": null,
+              "on_stop": null,
+              "on_target": null,
+              "profit_lock": null,
+              "trail": null
+            }
+          }
+        ],
+        "items": [
+          {
+            "strategy_id": "S1",
+            "enabled": true,
+            "multiplier": 1,
+            "weekdays": null
+          }
+        ]
+      },
+      "settings": {
+        "capital": 100000.0,
+        "brokerage": 0.0,
+        "slippage_pct": 0.0,
+        "paths": 1000
+      }
+    },
+    "sessions": 103,
+    "trades": 206
+  },
+  {
+    "prompt": "Backtest a Nifty 0 DTE strategy with four independent sets. Set 1: ATM short straddle at 9:20 AM with 25% leg SL. Set 2: OTM+1 short strangle at 10:00 AM with 30% leg SL. Set 3: ATM short straddle at 11:30 AM with 20% leg SL. Set 4: OTM+2 short strangle at 1:00 PM with 40% leg SL. Use 1 lot per leg. Apply Rs. 2,500 MTM SL per set and Rs. 7,500 overall portfolio SL, including realized and unrealized P&L. Once portfolio SL is hit, close all positions and cancel pending entries for the day. Exit everything at 3:25 PM.",
+    "expected": {
+      "start": "2024-01-04",
+      "end": "2025-12-30",
+      "portfolio": {
+        "version": "1.0",
+        "underlying": "NIFTY",
+        "dte": 0,
+        "stop_inr": 7500.0,
+        "strategies": [
+          {
+            "id": "S1",
+            "entry": "09:20",
+            "exit": "15:25",
+            "no_reentry_after": null,
+            "stop_monitoring_after": null,
+            "square_off": "partial",
+            "breakeven": "off",
+            "legs": [
+              {
+                "id": "L1",
+                "side": "sell",
+                "option": "CE",
+                "lots": 1,
+                "expiry": "weekly",
+                "strike": {
+                  "method": "strike_offset",
+                  "steps": 0,
+                  "reference": "spot"
+                },
+                "momentum": null,
+                "breakout": null,
+                "stop": {
+                  "unit": "premium_pct",
+                  "value": 25.0
+                },
+                "target": null,
+                "trail": null,
+                "on_stop": null,
+                "on_target": null
+              },
+              {
+                "id": "L2",
+                "side": "sell",
+                "option": "PE",
+                "lots": 1,
+                "expiry": "weekly",
+                "strike": {
+                  "method": "strike_offset",
+                  "steps": 0,
+                  "reference": "spot"
+                },
+                "momentum": null,
+                "breakout": null,
+                "stop": {
+                  "unit": "premium_pct",
+                  "value": 25.0
+                },
+                "target": null,
+                "trail": null,
+                "on_stop": null,
+                "on_target": null
+              }
+            ],
+            "lazy": [],
+            "basket": {
+              "stop": {
+                "unit": "inr",
+                "value": 2500.0
+              },
+              "target": null,
+              "momentum": null,
+              "on_stop": null,
+              "on_target": null,
+              "profit_lock": null,
+              "trail": null
+            }
+          },
+          {
+            "id": "S2",
+            "entry": "10:00",
+            "exit": "15:25",
+            "no_reentry_after": null,
+            "stop_monitoring_after": null,
+            "square_off": "partial",
+            "breakeven": "off",
+            "legs": [
+              {
+                "id": "L1",
+                "side": "sell",
+                "option": "CE",
+                "lots": 1,
+                "expiry": "weekly",
+                "strike": {
+                  "method": "strike_offset",
+                  "steps": 1,
+                  "reference": "spot"
+                },
+                "momentum": null,
+                "breakout": null,
+                "stop": {
+                  "unit": "premium_pct",
+                  "value": 30.0
+                },
+                "target": null,
+                "trail": null,
+                "on_stop": null,
+                "on_target": null
+              },
+              {
+                "id": "L2",
+                "side": "sell",
+                "option": "PE",
+                "lots": 1,
+                "expiry": "weekly",
+                "strike": {
+                  "method": "strike_offset",
+                  "steps": 1,
+                  "reference": "spot"
+                },
+                "momentum": null,
+                "breakout": null,
+                "stop": {
+                  "unit": "premium_pct",
+                  "value": 30.0
+                },
+                "target": null,
+                "trail": null,
+                "on_stop": null,
+                "on_target": null
+              }
+            ],
+            "lazy": [],
+            "basket": {
+              "stop": {
+                "unit": "inr",
+                "value": 2500.0
+              },
+              "target": null,
+              "momentum": null,
+              "on_stop": null,
+              "on_target": null,
+              "profit_lock": null,
+              "trail": null
+            }
+          },
+          {
+            "id": "S3",
+            "entry": "11:30",
+            "exit": "15:25",
+            "no_reentry_after": null,
+            "stop_monitoring_after": null,
+            "square_off": "partial",
+            "breakeven": "off",
+            "legs": [
+              {
+                "id": "L1",
+                "side": "sell",
+                "option": "CE",
+                "lots": 1,
+                "expiry": "weekly",
+                "strike": {
+                  "method": "strike_offset",
+                  "steps": 0,
+                  "reference": "spot"
+                },
+                "momentum": null,
+                "breakout": null,
+                "stop": {
+                  "unit": "premium_pct",
+                  "value": 20.0
+                },
+                "target": null,
+                "trail": null,
+                "on_stop": null,
+                "on_target": null
+              },
+              {
+                "id": "L2",
+                "side": "sell",
+                "option": "PE",
+                "lots": 1,
+                "expiry": "weekly",
+                "strike": {
+                  "method": "strike_offset",
+                  "steps": 0,
+                  "reference": "spot"
+                },
+                "momentum": null,
+                "breakout": null,
+                "stop": {
+                  "unit": "premium_pct",
+                  "value": 20.0
+                },
+                "target": null,
+                "trail": null,
+                "on_stop": null,
+                "on_target": null
+              }
+            ],
+            "lazy": [],
+            "basket": {
+              "stop": {
+                "unit": "inr",
+                "value": 2500.0
+              },
+              "target": null,
+              "momentum": null,
+              "on_stop": null,
+              "on_target": null,
+              "profit_lock": null,
+              "trail": null
+            }
+          },
+          {
+            "id": "S4",
+            "entry": "13:00",
+            "exit": "15:25",
+            "no_reentry_after": null,
+            "stop_monitoring_after": null,
+            "square_off": "partial",
+            "breakeven": "off",
+            "legs": [
+              {
+                "id": "L1",
+                "side": "sell",
+                "option": "CE",
+                "lots": 1,
+                "expiry": "weekly",
+                "strike": {
+                  "method": "strike_offset",
+                  "steps": 2,
+                  "reference": "spot"
+                },
+                "momentum": null,
+                "breakout": null,
+                "stop": {
+                  "unit": "premium_pct",
+                  "value": 40.0
+                },
+                "target": null,
+                "trail": null,
+                "on_stop": null,
+                "on_target": null
+              },
+              {
+                "id": "L2",
+                "side": "sell",
+                "option": "PE",
+                "lots": 1,
+                "expiry": "weekly",
+                "strike": {
+                  "method": "strike_offset",
+                  "steps": 2,
+                  "reference": "spot"
+                },
+                "momentum": null,
+                "breakout": null,
+                "stop": {
+                  "unit": "premium_pct",
+                  "value": 40.0
+                },
+                "target": null,
+                "trail": null,
+                "on_stop": null,
+                "on_target": null
+              }
+            ],
+            "lazy": [],
+            "basket": {
+              "stop": {
+                "unit": "inr",
+                "value": 2500.0
+              },
+              "target": null,
+              "momentum": null,
+              "on_stop": null,
+              "on_target": null,
+              "profit_lock": null,
+              "trail": null
+            }
+          }
+        ],
+        "items": [
+          {
+            "strategy_id": "S1",
+            "enabled": true,
+            "multiplier": 1,
+            "weekdays": null
+          },
+          {
+            "strategy_id": "S2",
+            "enabled": true,
+            "multiplier": 1,
+            "weekdays": null
+          },
+          {
+            "strategy_id": "S3",
+            "enabled": true,
+            "multiplier": 1,
+            "weekdays": null
+          },
+          {
+            "strategy_id": "S4",
+            "enabled": true,
+            "multiplier": 1,
+            "weekdays": null
+          }
+        ]
+      },
+      "settings": {
+        "capital": 100000.0,
+        "brokerage": 0.0,
+        "slippage_pct": 0.0,
+        "paths": 1000
+      }
+    },
+    "sessions": 102,
+    "trades": 810
+  }
+]

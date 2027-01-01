@@ -1,0 +1,25 @@
+{
+  "version": "1.0",
+  "underlying": "NIFTY",
+  "dte": 0,
+  "items": [{"strategy_id":"S1","multiplier":1,"enabled":true}],
+  "strategies": [{
+    "id":"S1","entry":"09:35","exit":"15:14","square_off":"partial",
+    "no_reentry_after":"14:45",
+    "legs":[{
+      "id":"L1","side":"sell","option":"CE","lots":1,
+      "strike":{"method":"strike_offset","steps":0},
+      "stop":{"unit":"premium_pct","value":30},
+      "target":{"unit":"premium_points","value":20},
+      "trail":{"unit":"premium_points","every":10,"move_stop":5},
+      "on_stop":{"mode":"activate","leg_ids":["L2"],"wait_minutes":2},
+      "on_target":{"mode":"repeat_entry","reverse":true,"count":2,"wait_minutes":5}
+    }],
+    "lazy":[{
+      "id":"L2","side":"buy","option":"PE","lots":1,
+      "strike":{"method":"closest","value":100},
+      "momentum":{"unit":"premium_pct","direction":"up","value":5}
+    }],
+    "basket":{"stop":{"unit":"inr","value":3000}}
+  }]
+}

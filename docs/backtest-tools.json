@@ -1,0 +1,1605 @@
+{
+  "validate_portfolio": {
+    "tool": {
+      "type": "function",
+      "function": {
+        "name": "validate_portfolio",
+        "description": "Validate portfolio and return its immutable version ID.",
+        "parameters": {
+          "$defs": {
+            "Activate": {
+              "additionalProperties": false,
+              "properties": {
+                "mode": {
+                  "const": "activate",
+                  "title": "Mode",
+                  "type": "string"
+                },
+                "leg_ids": {
+                  "items": {
+                    "maxLength": 100,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "maxItems": 10,
+                  "minItems": 1,
+                  "title": "Leg Ids",
+                  "type": "array"
+                },
+                "wait_minutes": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Wait Minutes",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "mode",
+                "leg_ids"
+              ],
+              "title": "Activate",
+              "type": "object"
+            },
+            "Band": {
+              "additionalProperties": false,
+              "properties": {
+                "method": {
+                  "const": "premium_range",
+                  "title": "Method",
+                  "type": "string"
+                },
+                "low": {
+                  "exclusiveMinimum": 0,
+                  "title": "Low",
+                  "type": "number"
+                },
+                "high": {
+                  "exclusiveMinimum": 0,
+                  "title": "High",
+                  "type": "number"
+                },
+                "pick": {
+                  "enum": [
+                    "lowest",
+                    "highest"
+                  ],
+                  "title": "Pick",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "method",
+                "low",
+                "high",
+                "pick"
+              ],
+              "title": "Band",
+              "type": "object"
+            },
+            "Basket": {
+              "additionalProperties": false,
+              "properties": {
+                "stop": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Limit"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null
+                },
+                "target": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Limit"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null
+                },
+                "momentum": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Momentum"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null
+                },
+                "on_stop": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Retry"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null
+                },
+                "on_target": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Retry"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null
+                },
+                "profit_lock": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Lock"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null
+                },
+                "trail": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/BasketTrail"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null
+                }
+              },
+              "title": "Basket",
+              "type": "object"
+            },
+            "BasketTrail": {
+              "additionalProperties": false,
+              "properties": {
+                "every_inr": {
+                  "exclusiveMinimum": 0,
+                  "title": "Every Inr",
+                  "type": "number"
+                },
+                "move_stop_inr": {
+                  "exclusiveMinimum": 0,
+                  "title": "Move Stop Inr",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "every_inr",
+                "move_stop_inr"
+              ],
+              "title": "BasketTrail",
+              "type": "object"
+            },
+            "Breakout": {
+              "additionalProperties": false,
+              "properties": {
+                "until": {
+                  "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+                  "title": "Until",
+                  "type": "string"
+                },
+                "source": {
+                  "enum": [
+                    "option",
+                    "underlying"
+                  ],
+                  "title": "Source",
+                  "type": "string"
+                },
+                "edge": {
+                  "enum": [
+                    "high",
+                    "low"
+                  ],
+                  "title": "Edge",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "until",
+                "source",
+                "edge"
+              ],
+              "title": "Breakout",
+              "type": "object"
+            },
+            "Item": {
+              "additionalProperties": false,
+              "properties": {
+                "strategy_id": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "title": "Strategy Id",
+                  "type": "string"
+                },
+                "enabled": {
+                  "default": true,
+                  "title": "Enabled",
+                  "type": "boolean"
+                },
+                "multiplier": {
+                  "default": 1,
+                  "minimum": 1,
+                  "title": "Multiplier",
+                  "type": "integer"
+                },
+                "weekdays": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "enum": [
+                          "Mon",
+                          "Tue",
+                          "Wed",
+                          "Thu",
+                          "Fri",
+                          "Sat",
+                          "Sun"
+                        ],
+                        "type": "string"
+                      },
+                      "minItems": 1,
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Weekdays"
+                }
+              },
+              "required": [
+                "strategy_id"
+              ],
+              "title": "Item",
+              "type": "object"
+            },
+            "Leg": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "title": "Id",
+                  "type": "string"
+                },
+                "side": {
+                  "enum": [
+                    "buy",
+                    "sell"
+                  ],
+                  "title": "Side",
+                  "type": "string"
+                },
+                "option": {
+                  "enum": [
+                    "CE",
+                    "PE"
+                  ],
+                  "title": "Option",
+                  "type": "string"
+                },
+                "lots": {
+                  "minimum": 1,
+                  "title": "Lots",
+                  "type": "integer"
+                },
+                "expiry": {
+                  "const": "weekly",
+                  "default": "weekly",
+                  "title": "Expiry",
+                  "type": "string"
+                },
+                "strike": {
+                  "discriminator": {
+                    "mapping": {
+                      "at_least": "#/$defs/Premium",
+                      "at_most": "#/$defs/Premium",
+                      "atm_pct": "#/$defs/Width",
+                      "closest": "#/$defs/Premium",
+                      "premium_range": "#/$defs/Band",
+                      "straddle_width": "#/$defs/Width",
+                      "strike_offset": "#/$defs/Offset"
+                    },
+                    "propertyName": "method"
+                  },
+                  "oneOf": [
+                    {
+                      "$ref": "#/$defs/Offset"
+                    },
+                    {
+                      "$ref": "#/$defs/Premium"
+                    },
+                    {
+                      "$ref": "#/$defs/Band"
+                    },
+                    {
+                      "$ref": "#/$defs/Width"
+                    }
+                  ],
+                  "title": "Strike"
+                },
+                "momentum": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Momentum"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null
+                },
+                "breakout": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Breakout"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null
+                },
+                "stop": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Risk"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null
+                },
+                "target": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Risk"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null
+                },
+                "trail": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Trail"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null
+                },
+                "on_stop": {
+                  "anyOf": [
+                    {
+                      "discriminator": {
+                        "mapping": {
+                          "activate": "#/$defs/Activate",
+                          "asap": "#/$defs/Retry",
+                          "at_cost": "#/$defs/Retry",
+                          "repeat_entry": "#/$defs/Retry"
+                        },
+                        "propertyName": "mode"
+                      },
+                      "oneOf": [
+                        {
+                          "$ref": "#/$defs/Retry"
+                        },
+                        {
+                          "$ref": "#/$defs/Activate"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "On Stop"
+                },
+                "on_target": {
+                  "anyOf": [
+                    {
+                      "discriminator": {
+                        "mapping": {
+                          "activate": "#/$defs/Activate",
+                          "asap": "#/$defs/Retry",
+                          "at_cost": "#/$defs/Retry",
+                          "repeat_entry": "#/$defs/Retry"
+                        },
+                        "propertyName": "mode"
+                      },
+                      "oneOf": [
+                        {
+                          "$ref": "#/$defs/Retry"
+                        },
+                        {
+                          "$ref": "#/$defs/Activate"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "On Target"
+                }
+              },
+              "required": [
+                "id",
+                "side",
+                "option",
+                "lots",
+                "strike"
+              ],
+              "title": "Leg",
+              "type": "object"
+            },
+            "Limit": {
+              "additionalProperties": false,
+              "properties": {
+                "unit": {
+                  "enum": [
+                    "inr",
+                    "premium_pct"
+                  ],
+                  "title": "Unit",
+                  "type": "string"
+                },
+                "value": {
+                  "exclusiveMinimum": 0,
+                  "title": "Value",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "unit",
+                "value"
+              ],
+              "title": "Limit",
+              "type": "object"
+            },
+            "Lock": {
+              "additionalProperties": false,
+              "properties": {
+                "trigger_inr": {
+                  "exclusiveMinimum": 0,
+                  "title": "Trigger Inr",
+                  "type": "number"
+                },
+                "lock_inr": {
+                  "title": "Lock Inr",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "trigger_inr",
+                "lock_inr"
+              ],
+              "title": "Lock",
+              "type": "object"
+            },
+            "Momentum": {
+              "additionalProperties": false,
+              "properties": {
+                "unit": {
+                  "enum": [
+                    "premium_points",
+                    "premium_pct",
+                    "underlying_points",
+                    "underlying_pct"
+                  ],
+                  "title": "Unit",
+                  "type": "string"
+                },
+                "value": {
+                  "exclusiveMinimum": 0,
+                  "title": "Value",
+                  "type": "number"
+                },
+                "direction": {
+                  "enum": [
+                    "up",
+                    "down"
+                  ],
+                  "title": "Direction",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "unit",
+                "value",
+                "direction"
+              ],
+              "title": "Momentum",
+              "type": "object"
+            },
+            "Offset": {
+              "additionalProperties": false,
+              "properties": {
+                "method": {
+                  "const": "strike_offset",
+                  "title": "Method",
+                  "type": "string"
+                },
+                "steps": {
+                  "description": "0 ATM, positive OTM, negative ITM for either option side",
+                  "title": "Steps",
+                  "type": "integer"
+                },
+                "reference": {
+                  "default": "spot",
+                  "enum": [
+                    "spot",
+                    "synthetic"
+                  ],
+                  "title": "Reference",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "method",
+                "steps"
+              ],
+              "title": "Offset",
+              "type": "object"
+            },
+            "Portfolio": {
+              "additionalProperties": false,
+              "properties": {
+                "version": {
+                  "const": "1.0",
+                  "title": "Version",
+                  "type": "string"
+                },
+                "underlying": {
+                  "const": "NIFTY",
+                  "title": "Underlying",
+                  "type": "string"
+                },
+                "dte": {
+                  "const": 0,
+                  "title": "Dte",
+                  "type": "integer"
+                },
+                "strategies": {
+                  "items": {
+                    "$ref": "#/$defs/Strategy"
+                  },
+                  "minItems": 1,
+                  "title": "Strategies",
+                  "type": "array"
+                },
+                "items": {
+                  "items": {
+                    "$ref": "#/$defs/Item"
+                  },
+                  "minItems": 1,
+                  "title": "Items",
+                  "type": "array"
+                }
+              },
+              "required": [
+                "version",
+                "underlying",
+                "dte",
+                "strategies",
+                "items"
+              ],
+              "title": "Portfolio",
+              "type": "object"
+            },
+            "Premium": {
+              "additionalProperties": false,
+              "properties": {
+                "method": {
+                  "enum": [
+                    "closest",
+                    "at_least",
+                    "at_most"
+                  ],
+                  "title": "Method",
+                  "type": "string"
+                },
+                "value": {
+                  "exclusiveMinimum": 0,
+                  "title": "Value",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "method",
+                "value"
+              ],
+              "title": "Premium",
+              "type": "object"
+            },
+            "Retry": {
+              "additionalProperties": false,
+              "properties": {
+                "mode": {
+                  "enum": [
+                    "at_cost",
+                    "asap",
+                    "repeat_entry"
+                  ],
+                  "title": "Mode",
+                  "type": "string"
+                },
+                "reverse": {
+                  "default": false,
+                  "title": "Reverse",
+                  "type": "boolean"
+                },
+                "count": {
+                  "maximum": 10,
+                  "minimum": 1,
+                  "title": "Count",
+                  "type": "integer"
+                },
+                "wait_minutes": {
+                  "default": 0,
+                  "minimum": 0,
+                  "title": "Wait Minutes",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "mode",
+                "count"
+              ],
+              "title": "Retry",
+              "type": "object"
+            },
+            "Risk": {
+              "additionalProperties": false,
+              "properties": {
+                "unit": {
+                  "enum": [
+                    "premium_points",
+                    "premium_pct",
+                    "underlying_points",
+                    "underlying_pct"
+                  ],
+                  "title": "Unit",
+                  "type": "string"
+                },
+                "value": {
+                  "exclusiveMinimum": 0,
+                  "title": "Value",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "unit",
+                "value"
+              ],
+              "title": "Risk",
+              "type": "object"
+            },
+            "Strategy": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "title": "Id",
+                  "type": "string"
+                },
+                "entry": {
+                  "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+                  "title": "Entry",
+                  "type": "string"
+                },
+                "exit": {
+                  "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+                  "title": "Exit",
+                  "type": "string"
+                },
+                "no_reentry_after": {
+                  "anyOf": [
+                    {
+                      "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "No Reentry After"
+                },
+                "stop_monitoring_after": {
+                  "anyOf": [
+                    {
+                      "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Stop Monitoring After"
+                },
+                "square_off": {
+                  "default": "partial",
+                  "enum": [
+                    "partial",
+                    "complete"
+                  ],
+                  "title": "Square Off",
+                  "type": "string"
+                },
+                "breakeven": {
+                  "default": "off",
+                  "enum": [
+                    "off",
+                    "all",
+                    "stop_legs"
+                  ],
+                  "title": "Breakeven",
+                  "type": "string"
+                },
+                "legs": {
+                  "items": {
+                    "$ref": "#/$defs/Leg"
+                  },
+                  "maxItems": 10,
+                  "minItems": 1,
+                  "title": "Legs",
+                  "type": "array"
+                },
+                "lazy": {
+                  "items": {
+                    "$ref": "#/$defs/Leg"
+                  },
+                  "maxItems": 20,
+                  "title": "Lazy",
+                  "type": "array"
+                },
+                "basket": {
+                  "$ref": "#/$defs/Basket"
+                }
+              },
+              "required": [
+                "id",
+                "entry",
+                "exit",
+                "legs"
+              ],
+              "title": "Strategy",
+              "type": "object"
+            },
+            "Trail": {
+              "additionalProperties": false,
+              "properties": {
+                "unit": {
+                  "enum": [
+                    "premium_points",
+                    "premium_pct"
+                  ],
+                  "title": "Unit",
+                  "type": "string"
+                },
+                "every": {
+                  "exclusiveMinimum": 0,
+                  "title": "Every",
+                  "type": "number"
+                },
+                "move_stop": {
+                  "exclusiveMinimum": 0,
+                  "title": "Move Stop",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "unit",
+                "every",
+                "move_stop"
+              ],
+              "title": "Trail",
+              "type": "object"
+            },
+            "Width": {
+              "additionalProperties": false,
+              "properties": {
+                "method": {
+                  "enum": [
+                    "straddle_width",
+                    "atm_pct"
+                  ],
+                  "title": "Method",
+                  "type": "string"
+                },
+                "signed_factor": {
+                  "title": "Signed Factor",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "method",
+                "signed_factor"
+              ],
+              "title": "Width",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "portfolio": {
+              "$ref": "#/$defs/Portfolio"
+            }
+          },
+          "required": [
+            "portfolio"
+          ],
+          "title": "Validate",
+          "type": "object"
+        }
+      }
+    },
+    "response": {
+      "$defs": {
+        "Issue": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "title": "Path",
+              "type": "string"
+            },
+            "message": {
+              "title": "Message",
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "message"
+          ],
+          "title": "Issue",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "version_id": {
+          "anyOf": [
+            {
+              "maxLength": 100,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Version Id"
+        },
+        "issues": {
+          "items": {
+            "$ref": "#/$defs/Issue"
+          },
+          "title": "Issues",
+          "type": "array"
+        }
+      },
+      "required": [
+        "version_id",
+        "issues"
+      ],
+      "title": "Validation",
+      "type": "object"
+    }
+  },
+  "check_coverage": {
+    "tool": {
+      "type": "function",
+      "function": {
+        "name": "check_coverage",
+        "description": "Check requested sessions and data gaps.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "start": {
+              "format": "date",
+              "title": "Start",
+              "type": "string"
+            },
+            "end": {
+              "format": "date",
+              "title": "End",
+              "type": "string"
+            },
+            "version_id": {
+              "maxLength": 100,
+              "minLength": 1,
+              "title": "Version Id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "start",
+            "end",
+            "version_id"
+          ],
+          "title": "Coverage",
+          "type": "object"
+        }
+      }
+    },
+    "response": {
+      "$defs": {
+        "Issue": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "title": "Path",
+              "type": "string"
+            },
+            "message": {
+              "title": "Message",
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "message"
+          ],
+          "title": "Issue",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "eligible_days": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Eligible Days",
+          "type": "array"
+        },
+        "issues": {
+          "items": {
+            "$ref": "#/$defs/Issue"
+          },
+          "title": "Issues",
+          "type": "array"
+        }
+      },
+      "required": [
+        "eligible_days",
+        "issues"
+      ],
+      "title": "CoverageReport",
+      "type": "object"
+    }
+  },
+  "run_backtest": {
+    "tool": {
+      "type": "function",
+      "function": {
+        "name": "run_backtest",
+        "description": "Queue a historical simulation for a validated portfolio.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "start": {
+              "format": "date",
+              "title": "Start",
+              "type": "string"
+            },
+            "end": {
+              "format": "date",
+              "title": "End",
+              "type": "string"
+            },
+            "version_id": {
+              "maxLength": 100,
+              "minLength": 1,
+              "title": "Version Id",
+              "type": "string"
+            },
+            "gap_policy": {
+              "enum": [
+                "skip_session",
+                "reject"
+              ],
+              "title": "Gap Policy",
+              "type": "string"
+            },
+            "same_bar": {
+              "enum": [
+                "stop_first",
+                "target_first",
+                "reject"
+              ],
+              "title": "Same Bar",
+              "type": "string"
+            },
+            "request_id": {
+              "maxLength": 100,
+              "minLength": 1,
+              "title": "Request Id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "start",
+            "end",
+            "version_id",
+            "gap_policy",
+            "same_bar",
+            "request_id"
+          ],
+          "title": "Run",
+          "type": "object"
+        }
+      }
+    },
+    "response": {
+      "$defs": {
+        "Issue": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "title": "Path",
+              "type": "string"
+            },
+            "message": {
+              "title": "Message",
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "message"
+          ],
+          "title": "Issue",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "run_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Run Id",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "queued",
+            "running",
+            "completed",
+            "failed",
+            "cancelled"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "issues": {
+          "items": {
+            "$ref": "#/$defs/Issue"
+          },
+          "title": "Issues",
+          "type": "array"
+        }
+      },
+      "required": [
+        "run_id",
+        "state",
+        "issues"
+      ],
+      "title": "Status",
+      "type": "object"
+    }
+  },
+  "get_status": {
+    "tool": {
+      "type": "function",
+      "function": {
+        "name": "get_status",
+        "description": "Read simulation status.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "run_id": {
+              "maxLength": 100,
+              "minLength": 1,
+              "title": "Run Id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "run_id"
+          ],
+          "title": "Lookup",
+          "type": "object"
+        }
+      }
+    },
+    "response": {
+      "$defs": {
+        "Issue": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "title": "Path",
+              "type": "string"
+            },
+            "message": {
+              "title": "Message",
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "message"
+          ],
+          "title": "Issue",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "run_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Run Id",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "queued",
+            "running",
+            "completed",
+            "failed",
+            "cancelled"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "issues": {
+          "items": {
+            "$ref": "#/$defs/Issue"
+          },
+          "title": "Issues",
+          "type": "array"
+        }
+      },
+      "required": [
+        "run_id",
+        "state",
+        "issues"
+      ],
+      "title": "Status",
+      "type": "object"
+    }
+  },
+  "get_summary": {
+    "tool": {
+      "type": "function",
+      "function": {
+        "name": "get_summary",
+        "description": "Read completed simulation metrics.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "run_id": {
+              "maxLength": 100,
+              "minLength": 1,
+              "title": "Run Id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "run_id"
+          ],
+          "title": "Lookup",
+          "type": "object"
+        }
+      }
+    },
+    "response": {
+      "additionalProperties": false,
+      "properties": {
+        "run_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Run Id",
+          "type": "string"
+        },
+        "gross_inr": {
+          "title": "Gross Inr",
+          "type": "number"
+        },
+        "costs_inr": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Costs Inr"
+        },
+        "net_inr": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Net Inr"
+        },
+        "max_drawdown_inr": {
+          "title": "Max Drawdown Inr",
+          "type": "number"
+        },
+        "skipped_days": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Skipped Days",
+          "type": "array"
+        }
+      },
+      "required": [
+        "run_id",
+        "gross_inr",
+        "costs_inr",
+        "net_inr",
+        "max_drawdown_inr",
+        "skipped_days"
+      ],
+      "title": "Summary",
+      "type": "object"
+    }
+  },
+  "get_trades": {
+    "tool": {
+      "type": "function",
+      "function": {
+        "name": "get_trades",
+        "description": "Read a page of simulated fills.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "run_id": {
+              "maxLength": 100,
+              "minLength": 1,
+              "title": "Run Id",
+              "type": "string"
+            },
+            "strategy_id": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Strategy Id"
+            },
+            "cursor": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Cursor"
+            },
+            "limit": {
+              "default": 100,
+              "maximum": 500,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "run_id"
+          ],
+          "title": "Trades",
+          "type": "object"
+        }
+      }
+    },
+    "response": {
+      "$defs": {
+        "Trade": {
+          "additionalProperties": false,
+          "properties": {
+            "strategy_id": {
+              "maxLength": 100,
+              "minLength": 1,
+              "title": "Strategy Id",
+              "type": "string"
+            },
+            "leg_id": {
+              "maxLength": 100,
+              "minLength": 1,
+              "title": "Leg Id",
+              "type": "string"
+            },
+            "event_id": {
+              "maxLength": 100,
+              "minLength": 1,
+              "title": "Event Id",
+              "type": "string"
+            },
+            "timestamp": {
+              "title": "Timestamp",
+              "type": "string"
+            },
+            "strike": {
+              "title": "Strike",
+              "type": "integer"
+            },
+            "side": {
+              "enum": [
+                "buy",
+                "sell"
+              ],
+              "title": "Side",
+              "type": "string"
+            },
+            "option": {
+              "enum": [
+                "CE",
+                "PE"
+              ],
+              "title": "Option",
+              "type": "string"
+            },
+            "units": {
+              "title": "Units",
+              "type": "integer"
+            },
+            "price": {
+              "title": "Price",
+              "type": "number"
+            },
+            "reason": {
+              "title": "Reason",
+              "type": "string"
+            }
+          },
+          "required": [
+            "strategy_id",
+            "leg_id",
+            "event_id",
+            "timestamp",
+            "strike",
+            "side",
+            "option",
+            "units",
+            "price",
+            "reason"
+          ],
+          "title": "Trade",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "trades": {
+          "items": {
+            "$ref": "#/$defs/Trade"
+          },
+          "title": "Trades",
+          "type": "array"
+        },
+        "next_cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Next Cursor"
+        }
+      },
+      "required": [
+        "trades",
+        "next_cursor"
+      ],
+      "title": "Page",
+      "type": "object"
+    }
+  },
+  "explain_event": {
+    "tool": {
+      "type": "function",
+      "function": {
+        "name": "explain_event",
+        "description": "Trace a simulated decision to recorded events.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "run_id": {
+              "maxLength": 100,
+              "minLength": 1,
+              "title": "Run Id",
+              "type": "string"
+            },
+            "event_id": {
+              "maxLength": 100,
+              "minLength": 1,
+              "title": "Event Id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "run_id",
+            "event_id"
+          ],
+          "title": "Explain",
+          "type": "object"
+        }
+      }
+    },
+    "response": {
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "source_event_ids": {
+          "items": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Source Event Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "reason",
+        "source_event_ids"
+      ],
+      "title": "Explanation",
+      "type": "object"
+    }
+  },
+  "compare_runs": {
+    "tool": {
+      "type": "function",
+      "function": {
+        "name": "compare_runs",
+        "description": "Compare completed runs.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "run_ids": {
+              "items": {
+                "maxLength": 100,
+                "minLength": 1,
+                "type": "string"
+              },
+              "minItems": 2,
+              "title": "Run Ids",
+              "type": "array"
+            }
+          },
+          "required": [
+            "run_ids"
+          ],
+          "title": "Compare",
+          "type": "object"
+        }
+      }
+    },
+    "response": {
+      "$defs": {
+        "Summary": {
+          "additionalProperties": false,
+          "properties": {
+            "run_id": {
+              "maxLength": 100,
+              "minLength": 1,
+              "title": "Run Id",
+              "type": "string"
+            },
+            "gross_inr": {
+              "title": "Gross Inr",
+              "type": "number"
+            },
+            "costs_inr": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Costs Inr"
+            },
+            "net_inr": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Net Inr"
+            },
+            "max_drawdown_inr": {
+              "title": "Max Drawdown Inr",
+              "type": "number"
+            },
+            "skipped_days": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Skipped Days",
+              "type": "array"
+            }
+          },
+          "required": [
+            "run_id",
+            "gross_inr",
+            "costs_inr",
+            "net_inr",
+            "max_drawdown_inr",
+            "skipped_days"
+          ],
+          "title": "Summary",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "results": {
+          "items": {
+            "$ref": "#/$defs/Summary"
+          },
+          "title": "Results",
+          "type": "array"
+        }
+      },
+      "required": [
+        "results"
+      ],
+      "title": "Comparison",
+      "type": "object"
+    }
+  }
+}
